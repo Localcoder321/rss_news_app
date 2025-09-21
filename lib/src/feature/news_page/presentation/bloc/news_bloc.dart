@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/entities/news_entity.dart';
@@ -21,8 +23,10 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     emit(NewsLoading());
     try {
       final feed = await getFeed();
+      log("Loaded feed with ${feed.items.length} items");
       emit(NewsLoaded(entity: feed, favorites: List.from(_favorites)));
-    } catch (e) {
+    } catch (e, s) {
+      log("Error in LoadNewsEvent: $e", stackTrace: s);
       emit(NewsError("Error loading in Bloc: ${e.toString()}"));
     }
   }
@@ -31,8 +35,10 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     AddToFavoritesEvent event,
     Emitter<NewsState> emit,
   ) async {
+    log("Event received: AddToFavoritesEvent for item: ${event.item.title}");
     if (!_favorites.contains(event.item)) {
       _favorites.add(event.item);
+      log("Item added to favorites. Total: ${_favorites.length}");
     }
 
     if (state is NewsLoaded) {
@@ -49,8 +55,12 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     RemoveFromFavoritesEvent event,
     Emitter<NewsState> emit,
   ) async {
+    log(
+      "Event received: RemoveFromFavoritesEvent for item: ${event.item.title}",
+    );
     if (_favorites.contains(event.item)) {
       _favorites.remove(event.item);
+      log("Item removed from favorites. Total: ${_favorites.length}");
     }
     if (state is NewsLoaded) {
       emit(
