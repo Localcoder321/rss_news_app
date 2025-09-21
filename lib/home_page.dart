@@ -4,7 +4,7 @@ import 'package:rss_news_app/src/feature/news_page/presentation/pages/news_page.
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
-
+ // TODO: need to add link and storage to save favorites suing hive
   @override
   State<HomePage> createState() => _HomePageState();
 }
