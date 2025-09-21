@@ -1,4 +1,6 @@
-class NewsEntity {
+import 'package:equatable/equatable.dart';
+
+class NewsEntity extends Equatable {
   final String title;
   final String description;
   final String link;
@@ -12,4 +14,7 @@ class NewsEntity {
     this.imageUrl,
     required this.pubDate,
   });
+  
+  @override
+  List<Object?> get props => [title, description, link, imageUrl, pubDate];
 }

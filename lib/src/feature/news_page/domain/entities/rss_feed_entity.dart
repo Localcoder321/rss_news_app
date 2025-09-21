@@ -1,6 +1,7 @@
+import 'package:equatable/equatable.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/entities/news_entity.dart';
 
-class RssFeedEntity {
+class RssFeedEntity extends Equatable {
   final String title;
   final String link;
   final String description;
@@ -14,4 +15,7 @@ class RssFeedEntity {
     required this.logoUrl,
     required this.items,
   });
+
+  @override
+  List<Object?> get props => [title, link, description, logoUrl, items];
 }
