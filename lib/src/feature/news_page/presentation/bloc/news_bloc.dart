@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:rss_news_app/src/feature/news_page/data/datasource/favorites_local_storage.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/entities/news_entity.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/entities/rss_feed_entity.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/usecases/get_rss_feed_usecase.dart';
@@ -14,6 +15,7 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
   final List<NewsEntity> _favorites = [];
 
   NewsBloc({required this.getFeed}) : super(NewsInitial()) {
+    _favorites.addAll(FavoritesLocalStorage.getFavorites());
     on<LoadNewsEvent>(_onLoadNews);
     on<AddToFavoritesEvent>(_onAddToFavorites);
     on<RemoveFromFavoritesEvent>(_onRemoveFromFavorites);
@@ -38,6 +40,7 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     log("Event received: AddToFavoritesEvent for item: ${event.item.title}");
     if (!_favorites.contains(event.item)) {
       _favorites.add(event.item);
+      FavoritesLocalStorage.addFavorite(event.item);
       log("Item added to favorites. Total: ${_favorites.length}");
     }
 
@@ -60,6 +63,7 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     );
     if (_favorites.contains(event.item)) {
       _favorites.remove(event.item);
+      FavoritesLocalStorage.removeFromFavorites(event.item.link);
       log("Item removed from favorites. Total: ${_favorites.length}");
     }
     if (state is NewsLoaded) {
