@@ -1,10 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rss_news_app/src/core/constants/app_colors.dart';
 import 'package:rss_news_app/src/core/utils/date_formatter.dart';
 import 'package:rss_news_app/src/core/utils/url_launcher.dart';
 import 'package:rss_news_app/src/feature/news_page/domain/entities/news_entity.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/bloc/news_bloc.dart';
+import 'package:rss_news_app/src/feature/news_page/presentation/widgets/custom_favorites_icon.dart';
 
 class NewsDetailPage extends StatelessWidget {
   final NewsEntity item;
@@ -13,15 +15,15 @@ class NewsDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         elevation: 4,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: AppColors.black),
         ),
         centerTitle: true,
         title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -32,21 +34,7 @@ class NewsDetailPage extends StatelessWidget {
               if (state is NewsLoaded) {
                 isFavorite = state.favorites.contains(item);
               }
-              return IconButton(
-                onPressed: () {
-                  if (isFavorite) {
-                    context.read<NewsBloc>().add(
-                      RemoveFromFavoritesEvent(item),
-                    );
-                  } else {
-                    context.read<NewsBloc>().add(AddToFavoritesEvent(item));
-                  }
-                },
-                icon: Icon(
-                  isFavorite ? Icons.star : Icons.star_border_outlined,
-                  color: Colors.amberAccent,
-                ),
-              );
+              return CustomFavoritesIcon(item: item, isFavorite: isFavorite);
             },
           ),
         ],
@@ -77,12 +65,12 @@ class NewsDetailPage extends StatelessWidget {
               RichText(
                 text: TextSpan(
                   text: "Here is the ",
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: AppColors.black),
                   children: [
                     TextSpan(
                       text: "link",
                       style: TextStyle(
-                        color: Colors.blue,
+                        color: AppColors.blue,
                         decoration: TextDecoration.underline,
                       ),
                       recognizer: TapGestureRecognizer()

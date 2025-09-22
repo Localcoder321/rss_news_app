@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rss_news_app/src/core/constants/app_colors.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/bloc/news_bloc.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -9,7 +10,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       elevation: 4,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       centerTitle: true,
       title: BlocBuilder<NewsBloc, NewsState>(
         builder: (context, state) {

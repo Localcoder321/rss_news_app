@@ -4,6 +4,7 @@ import 'package:rss_news_app/src/core/utils/date_formatter.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/bloc/news_bloc.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/pages/news_detail_page.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/widgets/custom_app_bar.dart';
+import 'package:rss_news_app/src/feature/news_page/presentation/widgets/custom_favorites_icon.dart';
 import 'package:rss_news_app/src/feature/news_page/presentation/widgets/custom_list_tile.dart';
 
 class NewsPage extends StatefulWidget {
@@ -35,21 +36,7 @@ class _NewsPageState extends State<NewsPage> {
                   imageUrl: item.imageUrl,
                   title: item.title,
                   subtitle: DateFormatter.format(item.pubDate),
-                  icon: IconButton(
-                    onPressed: () {
-                      if (isFavorite) {
-                        context.read<NewsBloc>().add(
-                          RemoveFromFavoritesEvent(item),
-                        );
-                      } else {
-                        context.read<NewsBloc>().add(AddToFavoritesEvent(item));
-                      }
-                    },
-                    icon: Icon(
-                      isFavorite ? Icons.star : Icons.star_border_outlined,
-                      color: Colors.amberAccent,
-                    ),
-                  ),
+                  icon: CustomFavoritesIcon(item: item, isFavorite: isFavorite),
                   onTap: () {
                     Navigator.push(
                       context,

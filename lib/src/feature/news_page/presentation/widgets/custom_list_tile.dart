@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rss_news_app/src/core/constants/app_colors.dart';
 
 class CustomListTile extends StatelessWidget {
   final String title;
@@ -21,7 +22,7 @@ class CustomListTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       elevation: 4,
       child: ListTile(
-        tileColor: Colors.white,
+        tileColor: AppColors.background,
         leading: imageUrl != null
             ? ClipRRect(
                 borderRadius: BorderRadius.circular(12),
